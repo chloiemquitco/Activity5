@@ -1,0 +1,93 @@
+<mvc:View xmlns:form="sap.ui.layout.form" controllerName="sapips.training.jsonbinding.controller.MainView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <Panel id="panel1" headerText="{i18n>txtDataBindingClass}" class="sapUIResponsiveMargin" width="auto">
+
+            <form:SimpleForm id="simpleform1">
+                <Label id="lblEID" text="{i18n>txtEID}"/>
+                <Input id="inEID" enabled="true" value="{/EID}"/>
+                <Label id="lblEnabled" text="{i18n>txtEnabled}"/>
+                <CheckBox id="chckbxEnabled" selected="{/Enabled}"/>
+            </form:SimpleForm>
+            
+        </Panel>
+        <Panel id="panel2" headerText="{i18n>txtAddressDetails}" class="sapUIResponsiveMargin" width="auto">
+            <form:SimpleForm id="simpleform2">
+                <Label id="lblAddress" text="{i18n>txtAddress}"/>
+                <Text id="txtAddress" text="{/Address/Street} {/Address/Zip} {/Address/City} {/Address/Country}" class="sapUiSmallMarginBottom"/>
+                <Link text="{i18n>txtSendEmail}" id="lnkEmail" href="{ path: '/EID', formatter: '.formatter.formatMail'}" target="_blank"/>
+                <Label id="lblSalesAmt" text="{i18n>txtSalesAmount}" class="sapUiSmallMarginBegin"/>
+                <Input id="inptSalesAmt" class="sapUiSmallMarginBegin" enabled="true" value="{ parts: [ {path: '/SalesAmount'}, {path: '/CurrencyCode'} ], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+            </form:SimpleForm>
+        </Panel>
+        
+        <Panel id="panel3" headerText="{i18n>txtAggregationBuilding}" class="sapUIResponsiveMargin" width="auto">
+            <List id="itemList" items="{ProductsModel>/Products}" itemPress=".onProductSelect">
+                <ObjectListItem id="oListItem" type="Active"
+                    title="{ProductsModel>ProductName}"
+                    number="{
+                        parts: [
+                            {path: 'ProductsModel>UnitPrice'},
+                            {path: '/CurrencyCode'}
+                        ],
+                        type: 'sap.ui.model.type.Currency',
+                        formatOptions: { showMeasure: false }
+                    }"
+                    numberUnit="{/CurrencyCode}">
+                    <attributes>
+                    
+                        <ObjectAttribute id="attribute1"
+                            title="{i18n>stockOnHand}"
+                            text="{ProductsModel>QuantityPerUnit}" />
+                        <ObjectAttribute id="attribute2"
+                            title="{ProductsModel>stockValue}"
+                            text="{
+                                parts: [
+                                    {path: 'ProductsModel>UnitPrice'},
+                                    {path: 'ProductsModel>UnitsInStock'},
+                                    {path: '/CurrencyCode'}
+                                ],
+                                formatter: '.formatter.formatStockValue'
+                            }" />
+                    </attributes>
+                </ObjectListItem>
+            </List>
+        </Panel>
+
+        <Panel id="panel4" headerText="{i18n>txtProductDetails}" class="sapUIResponsiveMargin" width="auto">
+            <form:SimpleForm id="simpleform3">
+                <Label id="lblProductId" text="{i18n>productID}"/>
+                <Input id="iptProductId" value="{ProductDetails>/ProductID}"/>
+
+                <Label id="lblProductName" text="{i18n>productName}"/>
+                <Input id="iptProductName" value="{ProductDetails>/ProductName}"/>
+
+                <Label id="lblSupplierID" text="{i18n>supplierID}"/>
+                <Input id="iptSupplierID" value="{ProductDetails>/SupplierID}"/>
+
+                <Label id="lblCategoryID" text="{i18n>categoryID}"/>
+                <Input id="iptCategoryID" value="{ProductDetails>/CategoryID}"/>
+                
+                <Label id="lblQuantityPerUnit" text="{i18n>quantityPerUnit}"/>
+                <Input id="iptQuantityPerUnit" value="{ProductDetails>/QuantityPerUnit}"/>
+                
+                <Label id="lblUnitPrice" text="{i18n>unitPrice}"/>
+                <Input id="iptUnitPrice" value="{ProductDetails>/UnitPrice}"/>
+
+                <Label id="lblUnitsInStock" text="{i18n>unitsInStock}"/>
+                <Input id="iptUnitsInStock" value="{ProductDetails>/UnitsInStock}"/>
+
+                <Label id="lblUnitsOnOrder" text="{i18n>unitsOnOrder}"/>
+                <Input id="iptUnitsOnOrder" value="{ProductDetails>/UnitsOnOrder}"/>
+
+                <Label id="lblReorderLevel" text="{i18n>reorderLevel}"/>
+                <Input id="iptReorderLevel" value="{ProductDetails>/ReorderLevel}"/>
+
+                <Label id="lblDiscontinued" text="{i18n>discontinued}"/>
+                <Input id="iptDiscontinued" value="{ProductDetails>/Discontinued}"/>
+            </form:SimpleForm>
+        </Panel>
+    </Page>
+</mvc:View>
